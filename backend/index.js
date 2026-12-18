@@ -5,16 +5,13 @@ import cors from "cors";
 import "dotenv/config";
 
 import BooksRoute from "./routes/bookRoutes.js";
-import AuthRoute from "./routes/authRoutes.js";
 import DiscoveryRoute from "./routes/discoveryRoutes.js";
 
-// Configuration
 const PORT = process.env.PORT || 8000;
 const MONGO_URI = process.env.MONGO_URI;
 
 const app = express();
 
-// MongoDB connection cache for Vercel serverless functions
 let cachedConnection = null;
 
 async function connectDB() {
@@ -53,10 +50,9 @@ app.use(
   })
 );
 
-// Middleware
 app.use(express.json({ limit: "2mb" }));
 
-// Ensure MongoDB is connected before processing API requests
+// Connect to MongoDB before processing API requests
 app.use(async (_req, res, next) => {
   try {
     await connectDB();
@@ -71,12 +67,11 @@ app.use(async (_req, res, next) => {
   }
 });
 
-// API Routes
-app.use("/auth", AuthRoute);
+// API routes
 app.use("/books", BooksRoute);
 app.use("/api/discovery", DiscoveryRoute);
 
-// Backend health check
+// Health check
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -85,7 +80,7 @@ app.get("/", (_req, res) => {
   });
 });
 
-// Local development server
+// Local development
 if (!process.env.VERCEL) {
   connectDB()
     .then(() => {
@@ -101,6 +96,4 @@ if (!process.env.VERCEL) {
     });
 }
 
-// Export Express app for Vercel
 export default app;
-
