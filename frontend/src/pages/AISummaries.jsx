@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { FiBookOpen, FiStar, FiRefreshCw } from "react-icons/fi";
 
-const API = "http://localhost:8000";
+const API = "https://bookverse-alan.vercel.app";
 
 export default function AISummaries() {
   const [books, setBooks] = useState([]);

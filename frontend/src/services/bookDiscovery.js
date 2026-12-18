@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = "http://localhost:8000";
+const API = "https://bookverse-alan.vercel.app";
 
 export async function discoverBooks(query, page = 1) {
   const response = await axios.get(`${API}/api/discovery/search`, {

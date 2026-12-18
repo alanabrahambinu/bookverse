@@ -13,7 +13,7 @@ export default function BookModal({ book, onClose }) {
     async function fetchSummary() {
       setLoading(true); setError(""); setSummary("");
       try {
-        const response = await axios.get(`http://localhost:8000/books/${book._id}/summary`);
+        const response = await axios.get(`https://bookverse-alan.vercel.app/books/${book._id}/summary`);
         if (active) setSummary(response.data.summary || "No summary was returned.");
       } catch (err) {
         console.error("Error fetching book summary:", err);

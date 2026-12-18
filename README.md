@@ -73,7 +73,7 @@ MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/<dbname>?retryWrites
 Then start the backend server:
 
 ```bash
-npm run dev            # Starts backend on http://localhost:8000
+npm run dev            # Starts backend on https://bookverse-alan.vercel.app
 ```
 
 ### 3. Setup Frontend
@@ -87,7 +87,7 @@ npm run dev            # Starts frontend on http://localhost:5173
 ### 4. Open in Browser
 
 - Frontend: [http://localhost:5173](http://localhost:5173)
-- Backend API: [http://localhost:8000](http://localhost:8000)
+- Backend API: [https://bookverse-alan.vercel.app](https://bookverse-alan.vercel.app)
 
 ## API Endpoints
 

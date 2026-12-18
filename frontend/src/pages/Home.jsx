@@ -26,7 +26,7 @@ import {
 import BookCard from "../components/BookCard";
 import Spinner from "../components/Spinner";
 
-const API = "http://localhost:8000";
+const API = "https://bookverse-alan.vercel.app";
 
 export default function HomePage() {
   // --------------------------------------------------

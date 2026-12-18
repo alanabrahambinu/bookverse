@@ -17,7 +17,7 @@ export default function EditBook() {
     let active = true;
     async function fetchBookDetails() {
       try {
-        const response = await axios.get(`http://localhost:8000/books/${id}`);
+        const response = await axios.get(`https://bookverse-alan.vercel.app/books/${id}`);
         const { title, author, publishYear, notes = "" } = response.data;
         if (active) setBookDetails({ title, author, publishYear, notes });
       } catch (error) {
@@ -33,7 +33,7 @@ export default function EditBook() {
   async function handleEditBook(event) {
     event.preventDefault(); setSaving(true);
     try {
-      await axios.put(`http://localhost:8000/books/${id}`, bookDetails);
+      await axios.put(`https://bookverse-alan.vercel.app/books/${id}`, bookDetails);
       toast.success("Book details updated"); navigate("/");
     } catch (error) {
       console.error("Error editing book:", error);

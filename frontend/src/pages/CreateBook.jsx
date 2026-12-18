@@ -18,7 +18,7 @@ export default function CreateBook() {
     }
     setLoading(true);
     try {
-      await axios.post("http://localhost:8000/books", bookDetails);
+      await axios.post("https://bookverse-alan.vercel.app/books", bookDetails);
       toast.success("Book added to your library");
       navigate("/");
     } catch (error) {

@@ -13,7 +13,7 @@ export default function DeleteBook() {
   async function handleDeleteBook() {
     setLoading(true);
     try {
-      await axios.delete(`http://localhost:8000/books/${id}`);
+      await axios.delete(`https://bookverse-alan.vercel.app/books/${id}`);
       const favorites = JSON.parse(localStorage.getItem("favoriteBookIds") || "[]");
       localStorage.setItem("favoriteBookIds", JSON.stringify(favorites.filter((favoriteId) => favoriteId !== id)));
       toast.success("Book removed from your library");

@@ -12,7 +12,7 @@ export default function BookDetails() {
   useEffect(() => {
     let active = true;
     async function fetchBook() {
-      try { const response = await axios.get(`http://localhost:8000/books/${id}`); if (active) setBook(response.data); }
+      try { const response = await axios.get(`https://bookverse-alan.vercel.app/books/${id}`); if (active) setBook(response.data); }
       catch (error) { console.error("Error fetching book:", error); }
       finally { if (active) setLoading(false); }
     }
